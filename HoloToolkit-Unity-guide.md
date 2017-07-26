@@ -11,13 +11,14 @@ What HoloToolkit-Unity offers:
 There is a detailed README and wiki for each of the HoloToolkit components on their [HoloToolkit Github page](https://github.com/Microsoft/HoloToolkit-Unity). Here, I will break this information down and explain the most fundamental parts of HoloToolkit in order to accelerate your learning.
 
 
-## [User Input processing](https://github.com/Microsoft/HoloToolkit-Unity/blob/master/Assets/HoloToolkit/Input/README.md)
-- InputManager the class responsible for listening to input state changes and notify the objects that are listening to particular inputs. Note that Input Manager class was not mentioned in HoloAcademy as it came with the most recent release of HoloToolkit (May 2017).
+## User Input processing
+- Input Manager is the class responsible for listening to input state changes and notify the objects that are listening to particular inputs. Note that Input Manager class was not mentioned in HoloAcademy as it came with the most recent release of HoloToolkit (May 2017).
+- For more information, please refer to [this README](https://github.com/Microsoft/HoloToolkit-Unity/blob/master/Assets/HoloToolkit/Input/README.md).
 
 ## Types of user inputs
 
 There are many different types of user inputs (and events they raise). The most important ones include:
-1. Gaze: `FocusEnter` and `FocusExit`
+1. Gaze: `OnFocusEnter` and `OnFocusExit`
 2. Voice commands: `OnSpeechKeywordRecognized`
 3. Gestures: `Manipulation` and `Navigation`, `OnInputClicked`, `OnInputDown`, `OnInputUp`
 
@@ -60,6 +61,9 @@ All you have to do is to make your gameObject script implement these interfaces 
 
 2. HoloToolkit HandControl scripts occasionally throw `NullPointerException` when simulating the application in Unity Editor:
 - **Solution**: they sometimes do when your application does not start or end smoothly. Just ignore this (these scripts will not be used when running on Hololens anyways)
+
+3. My game object does not listen to inputs even though I have attached a script that implements the appropriate interface
+- **Solution**: Your game object must have some Collider component so that it can be a target of gaze. Otherwise, the Input Manger is not able to recognize the object.
 
 3. Unity UI elements are awkward to deal with on Hololens
 - No Solution for this yet. Wait for updates
