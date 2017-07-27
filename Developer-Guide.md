@@ -118,3 +118,27 @@ The following features may be worth considering when extending this application.
 6. Saving data onto hard disk
 
 7. Measurement tools?
+
+## Voice command recognition
+
+### Global voice commands
+
+`GlobalVoiceCommands.cs` class is responsible for listening to **global** voice commands, those of which that do not require a particular object in gaze focus. This includes commands such as "Move map".
+
+### Local Voice commands
+
+Where we want a particular voice command to be valid only for a particular object, we will have individual game object scripts implement "ISpeechHandler.cs" interface. This way, only when that object is the target of user gaze, the voice command will be recognized.
+
+## Voice command Recognition
+
+https://developer.microsoft.com/en-us/windows/mixed-reality/unity_development_overview
+
+
+In the latest `HoloToolkit`, voice command recognition is very easy to set up.
+
+1. Look for `SpeechInputSource.cs` script and attach it to a game object used as a manager that will exist for the entire duration of the application. 
+
+2. Then, list all the voice commands that you will want your application to recognize, as shown below:
+
+3. Now all you need to do is to implement `ISpeechHandler.cs` interface in your game object script.
+
